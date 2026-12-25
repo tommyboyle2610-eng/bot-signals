@@ -4,9 +4,10 @@
 # key.jks and key.pass (its password) are private and are not in the public repo. Use your own if you build your own copy.
 set -e
 cd "$(dirname "$0")"
-export JAVA_HOME="$HOME/.android-build/jdk-21.0.13.1+2"
+# Set JAVA_HOME and ANDROID_HOME first if yours are somewhere else.
+export JAVA_HOME="${JAVA_HOME:-$HOME/.android-build/jdk-21.0.13.1+2}"
 export PATH="$JAVA_HOME/bin:$PATH"
-SDK="$HOME/AppData/Local/Android/Sdk"; BT="$SDK/build-tools/35.0.0"; JAR="$SDK/platforms/android-35/android.jar"
+SDK="${ANDROID_HOME:-$HOME/AppData/Local/Android/Sdk}"; BT="$SDK/build-tools/35.0.0"; JAR="$SDK/platforms/android-35/android.jar"
 [ -f key.jks ] && [ -f key.pass ] || { echo "key.jks or key.pass is missing."; exit 1; }
 rm -rf out; mkdir -p out/cls out/gen
 "$BT/aapt2" compile --dir res -o out/res.zip

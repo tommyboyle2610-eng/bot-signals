@@ -141,6 +141,20 @@ Hold your finger on the app's icon and choose **Uninstall**, like any other app.
 
 If something isn't working, or it works on a phone that isn't a Pixel, [leave a note here](../../issues). Say which phone you have, which card you tried and what Boxer did.
 
+## Open source
+
+Bot Signals is open source under the [MIT licence](LICENSE). You can use it, change it and share it, even in something you sell, as long as you keep the licence note with it. The licence covers this app's code and drawings. It doesn't cover the Boxer name or toy, which belong to Spin Master.
+
+To use the app, just [download it](../../releases/latest/download/Bot-Signals.apk). The code is here for anyone who'd like a look:
+
+| What it is | Where to look |
+|---|---|
+| Card names and instructions | `assets/cards.js` |
+| Drawings | `assets/art.js` |
+| Colours and layout | `assets/style.css` |
+| Buttons and animations | `assets/app.js` |
+| The sounds Boxer hears | `src/uk/secondlife/botsignals/Signal.java` |
+
 ## Good to know
 
 Bot Signals is a fan project. It isn't made by, approved by or connected to Spin Master, and Boxer is their product. The drawings, screens and sounds in this app were made fresh for it, and nothing from the original app is included.
