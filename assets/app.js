@@ -281,7 +281,7 @@ function help(){
   sheet(`<h2>Help</h2>${STEPS}
   <h3>If Boxer doesn’t react</h3><ul class="tips"><li>Check his battery, and that you heard the second chime.</li><li>Disconnect headphones and Bluetooth speakers.</li><li>In the phone’s Settings, open Sound and turn off Adaptive Sound. It can change the signal.</li><li>Then try the switches below, one at a time.</li></ul>
   <h3>Signal</h3>${toggle('boost','Full volume while sending','Your volume goes back to normal afterwards.')}${toggle('long','Send for longer','Adds a third round with both speakers together.')}${toggle('alt','Use the other signal','A second version found in the original app. Not proven to work.')}
-  <h3>About</h3><p style="color:var(--soft)">Bot Signals 2.2. A home-made app, not made by or linked to Spin Master.</p>
+  <h3>About</h3><p style="color:var(--soft)">Bot Signals 2.2. A home-made app, not an official Spin Master product. Signal sounds used with permission from Spin Master.</p>
   <div class="btns"><button class="btn main" data-do="ok">Done</button></div>`,
     {ok:hide,set(b){const k=b.dataset.k;S[k]=!S[k];if(k!=='boost')S.works=false;save();b.setAttribute('aria-checked',S[k]);Phone.tap()}},'Help');
 }

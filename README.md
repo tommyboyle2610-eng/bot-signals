@@ -143,7 +143,7 @@ If something isn't working, or it works on a phone that isn't a Pixel, [leave a 
 
 ## Open source
 
-Bot Signals is open source under the [MIT licence](LICENSE). You can use it, change it and share it, even in something you sell, as long as you keep the licence note with it. The licence covers this app's code and drawings. It doesn't cover the Boxer name or toy, which belong to Spin Master.
+Bot Signals is open source under the [MIT licence](LICENSE). You can use it, change it and share it, even in something you sell, as long as you keep the licence note with it. The licence covers this app's code and drawings. It doesn't cover the signal recordings in `res/raw`, or the Boxer name or toy. Those belong to Spin Master.
 
 To use the app, just [download it](../../releases/latest/download/Bot-Signals.apk). The code is here for anyone who'd like a look:
 
@@ -153,8 +153,9 @@ To use the app, just [download it](../../releases/latest/download/Bot-Signals.ap
 | Drawings | `assets/art.js` |
 | Colours and layout | `assets/style.css` |
 | Buttons and animations | `assets/app.js` |
-| The sounds Boxer hears | `src/uk/secondlife/botsignals/Signal.java` |
+| The recordings Boxer hears | `res/raw` |
+| How each card's signal is put together | `src/uk/secondlife/botsignals/Signal.java` |
 
 ## Good to know
 
-Bot Signals is a fan project. It isn't made by, approved by or connected to Spin Master, and Boxer is their product. The drawings, screens and sounds in this app were made fresh for it, and nothing from the original app is included.
+Bot Signals is a fan project. It isn't an official Spin Master product, and Boxer is their toy. The drawings and screens were made fresh for this app. The signal recordings come from the original Boxer app and are used with permission from Spin Master.

@@ -10,13 +10,13 @@ import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.*;
+import java.io.*;
 
 /** Shows the screens in assets/ and plays the signals. The app has no internet permission. */
 public class MainActivity extends Activity {
     private static final String HOME = "file:///android_asset/index.html";
     private final Handler ui = new Handler(Looper.getMainLooper());
-    private final short[][] sym = Signal.symbolTones(), pre = Signal.openingTones(Signal.OPENING),
-            alt = Signal.openingTones(Signal.OTHER_OPENING);
+    private final short[][] pre = new short[5][], alt = new short[5][], sym = new short[4][];
     private AudioManager audio;
     private AudioTrack track;
     private WebView web;
@@ -49,6 +49,13 @@ public class MainActivity extends Activity {
         audio = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         oldVolume = getPreferences(MODE_PRIVATE).getInt("oldVolume", -1);
         audio.registerAudioDeviceCallback(devices, ui);
+        // Spin Master's own signal recordings, used with permission.
+        int[] p = {R.raw.pre0, R.raw.pre1, R.raw.pre2, R.raw.pre3, R.raw.pre4};
+        int[] s = {R.raw.sym0, R.raw.sym1, R.raw.sym2, R.raw.sym3};
+        for (int i = 0; i < p.length; i++) pre[i] = load(p[i]);
+        for (int i = 0; i < s.length; i++) sym[i] = load(s[i]);
+        alt[0] = load(R.raw.alt0); alt[1] = sym[1]; alt[2] = sym[3]; alt[3] = sym[0]; alt[4] = sym[2];
+
         boolean dark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         if (!dark) {
             int f = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
@@ -222,5 +229,14 @@ public class MainActivity extends Activity {
         web = null;
         if (w != null) { ((android.view.ViewGroup) w.getParent()).removeView(w); w.destroy(); }
         super.onDestroy();
+    }
+
+    private short[] load(int id) {
+        try (InputStream in = getResources().openRawResource(id)) {
+            ByteArrayOutputStream o = new ByteArrayOutputStream();
+            byte[] b = new byte[8192];
+            for (int n; (n = in.read(b)) > 0; ) o.write(b, 0, n);
+            return Signal.wav(o.toByteArray());
+        } catch (IOException e) { throw new RuntimeException(e); }
     }
 }

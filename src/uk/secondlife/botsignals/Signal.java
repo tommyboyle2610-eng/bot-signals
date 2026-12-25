@@ -57,32 +57,18 @@ final class Signal {
         return out;
     }
 
-    /** The four tones that carry the card's code, then the two openings that tell Boxer a card is coming. */
-    static final double[] SYMBOLS = {14985.35, 15593.90, 16253.95, 16972.37};
-    static final double[] OPENING = {16168.44, 15515.17, 16879.12, 14912.61, 16168.44};
-    static final double[] OTHER_OPENING = {16253.95, 15593.90, 16972.37, 14985.35, 16253.95};
-
-    static short[][] symbolTones() {
-        short[][] t = new short[SYMBOLS.length][];
-        for (int i = 0; i < t.length; i++) t[i] = tone(SYMBOLS[i], 1281);
-        return t;
-    }
-
-    /** The first tone of an opening fills its whole slot. The rest start after a short silence. */
-    static short[][] openingTones(double[] hz) {
-        short[][] t = new short[hz.length][];
-        for (int i = 0; i < t.length; i++) t[i] = tone(hz[i], i == 0 ? 2 : 1281);
-        return t;
-    }
-
-    /** One 80 ms slot: silence until start, then a tone that swells and fades smoothly. */
-    static short[] tone(double hz, int start) {
-        final int slot = 3840, end = slot - 1;
-        short[] out = new short[slot];
-        for (int n = start; n <= end; n++) {
-            double swell = 0.5 - 0.5 * Math.cos(2 * Math.PI * (n - start) / (end - start));
-            out[n] = (short) Math.round(30008 * swell * Math.sin(2 * Math.PI * hz * n / RATE));
+    /** Samples of a mono 16-bit WAV file. */
+    static short[] wav(byte[] b) {
+        int p = 12;
+        while (p + 8 <= b.length) {
+            int len = (b[p + 4] & 255) | (b[p + 5] & 255) << 8 | (b[p + 6] & 255) << 16 | (b[p + 7] & 255) << 24;
+            if (b[p] == 'd' && b[p + 1] == 'a' && b[p + 2] == 't' && b[p + 3] == 'a') {
+                short[] s = new short[Math.min(len, b.length - p - 8) / 2];
+                for (int i = 0; i < s.length; i++) s[i] = (short) ((b[p + 8 + 2 * i] & 255) | b[p + 9 + 2 * i] << 8);
+                return s;
+            }
+            p += 8 + len + (len & 1);
         }
-        return out;
+        throw new IllegalArgumentException("no audio data");
     }
 }
