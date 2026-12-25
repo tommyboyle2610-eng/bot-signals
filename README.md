@@ -129,7 +129,7 @@ Pets and children can hear high notes better than adults, and may not like them.
 No. The phone can send a message, but Boxer can't answer back.
 
 **Does it work on every phone?**
-It should work on any phone with Android 8 or newer, but it's only been tried on a Google Pixel 8a. Some phone speakers may not play such high notes well enough.
+It should work on any phone with Android 8 or newer, and it's been tried on a Google Pixel 8a and a Samsung Galaxy S26. Some phone speakers may not play such high notes well enough.
 
 **The app looks wrong or won't open properly.**
 On an older phone, update **Android System WebView** and **Chrome** in the Play Store, then try again.
@@ -139,7 +139,7 @@ Hold your finger on the app's icon and choose **Uninstall**, like any other app.
 
 ## Tell us how it went
 
-If something isn't working, or it works on a phone that isn't a Pixel, [leave a note here](../../issues). Say which phone you have, which card you tried and what Boxer did.
+If something isn't working, or you've tried it on a different phone, [leave a note here](../../issues). Say which phone you have, which card you tried and what Boxer did.
 
 ## Open source
 
