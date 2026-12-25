@@ -1,0 +1,9 @@
+key.jks
+key.pass
+*.keystore
+*.apk
+*.idsig
+out/
+HANDOVER.md
+.claude/
+tools/

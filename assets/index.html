@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Bot Signals</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="home">
+  <header class="stage">
+    <button class="bot" id="homeBot" aria-label="Boxer"></button>
+    <div class="say"><h1 id="hello">Pick a card for Boxer</h1><p id="tally"></p></div>
+  </header>
+  <div class="filters" id="filters" role="group" aria-label="Show cards"></div>
+  <main id="deck"></main>
+  <nav class="dock">
+    <button class="btn main" id="surprise">Surprise me</button>
+    <button class="btn" id="openHelp">Help</button>
+  </nav>
+</div>
+
+<section id="play" role="dialog" aria-modal="true" aria-labelledby="pName" hidden>
+  <div class="bar"><button class="round" id="pBack" aria-label="Back to all cards"></button><button class="round" id="pFav"></button></div>
+  <div class="bot" id="playBot"></div>
+  <p class="status" id="pStatus" aria-live="polite"></p>
+  <div class="track" id="track"></div>
+  <div class="info">
+    <h2 id="pName"></h2><p id="pDoes"></p><ul id="pMore"></ul>
+  </div>
+  <div class="sendbar">
+    <button class="wake" id="pWake"></button>
+    <button class="btn send" id="pSend"><i id="pFill"></i><span id="pSendText">Send to Boxer</span></button>
+  </div>
+</section>
+
+<section id="sheet" role="dialog" aria-modal="true" hidden><div class="shade" id="shade"></div><div class="panel" id="panel" tabindex="-1"></div></section>
+<div id="toast" role="status"></div>
+<script src="art.js"></script><script src="cards.js"></script><script src="app.js"></script>
+</body></html>
